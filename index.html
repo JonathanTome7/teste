@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarcenariaPro — Sistema de Móveis Planejados</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">▣</span>
+        <span class="logo-text">Marcenaria<strong>Pro</strong></span>
+      </div>
+      <p class="header-tagline">Sistema de Design & Orçamento</p>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="layout">
+
+    <!-- ========== LEFT: FORM AREA ========== -->
+    <section class="form-area">
+
+      <!-- SEÇÃO 1: DIMENSÕES -->
+      <div class="card" id="card-dimensoes">
+        <div class="card-header">
+          <span class="card-num">01</span>
+          <div>
+            <h2>Dimensões do Móvel</h2>
+            <p>Medidas em milímetros (mm)</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="altura">Altura (mm)</label>
+            <input type="number" id="altura" placeholder="ex: 2200" min="1" />
+          </div>
+          <div class="field">
+            <label for="largura">Largura (mm)</label>
+            <input type="number" id="largura" placeholder="ex: 1600" min="1" />
+          </div>
+          <div class="field">
+            <label for="profundidade">Profundidade (mm)</label>
+            <input type="number" id="profundidade" placeholder="ex: 600" min="1" />
+          </div>
+          <div class="field">
+            <label for="espessura">Espessura MDF (mm)</label>
+            <select id="espessura">
+              <option value="15">15mm</option>
+              <option value="18" selected>18mm</option>
+              <option value="25">25mm</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 2: TIPO DE MÓVEL & MATERIAIS -->
+      <div class="card" id="card-tipo">
+        <div class="card-header">
+          <span class="card-num">02</span>
+          <div>
+            <h2>Tipo & Materiais</h2>
+            <p>Selecione as especificações</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="tipo-movel">Tipo de Móvel</label>
+            <select id="tipo-movel">
+              <option value="guarda-roupa">Guarda-roupa</option>
+              <option value="cozinha">Cozinha</option>
+              <option value="painel">Painel TV</option>
+              <option value="mesa">Mesa</option>
+              <option value="balcao">Balcão</option>
+              <option value="prateleira">Prateleira</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="material">Material</label>
+            <select id="material">
+              <option value="mdf" data-mult="1.0">MDF</option>
+              <option value="mdp" data-mult="0.85">MDP</option>
+              <option value="madeira" data-mult="2.8">Madeira Maciça</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="acabamento">Acabamento</label>
+            <select id="acabamento">
+              <option value="branco" data-custo="0">Branco TX</option>
+              <option value="amadeirado" data-custo="150">Amadeirado</option>
+              <option value="laqueado" data-custo="320">Pintura Laqueada</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 3: COMPONENTES -->
+      <div class="card" id="card-componentes">
+        <div class="card-header">
+          <span class="card-num">03</span>
+          <div>
+            <h2>Componentes Internos</h2>
+            <p>Portas, gavetas, prateleiras e divisórias</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label for="portas">Portas</label>
+            <input type="number" id="portas" value="0" min="0" max="20" />
+          </div>
+          <div class="field">
+            <label for="gavetas">Gavetas</label>
+            <input type="number" id="gavetas" value="0" min="0" max="20" />
+          </div>
+          <div class="field">
+            <label for="prateleiras">Prateleiras</label>
+            <input type="number" id="prateleiras" value="0" min="0" max="30" />
+          </div>
+          <div class="field">
+            <label for="divisorias">Divisórias</label>
+            <input type="number" id="divisorias" value="0" min="0" max="20" />
+          </div>
+        </div>
+
+        <div class="field mt-16">
+          <label for="ferragens">Tipo de Ferragens</label>
+          <select id="ferragens">
+            <option value="comum" data-custo="12">Dobradiça Comum (R$ 12/un)</option>
+            <option value="amortecedor" data-custo="28">Dobradiça Amortecedor (R$ 28/un)</option>
+            <option value="corredica" data-custo="45">Corrediça Telescópica (R$ 45/par)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SEÇÃO 4: CUSTOS & MARGENS -->
+      <div class="card" id="card-custos">
+        <div class="card-header">
+          <span class="card-num">04</span>
+          <div>
+            <h2>Custos & Margens</h2>
+            <p>Configure preços e margens de lucro</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="custo-chapa">Custo por Chapa MDF (R$)</label>
+            <input type="number" id="custo-chapa" value="180" min="1" step="10" />
+          </div>
+          <div class="field">
+            <label for="mao-obra">Mão de Obra (R$)</label>
+            <input type="number" id="mao-obra" value="800" min="0" step="50" />
+          </div>
+          <div class="field">
+            <label for="margem">Margem de Lucro (%)</label>
+            <input type="number" id="margem" value="35" min="0" max="200" />
+          </div>
+        </div>
+        <div class="grid-2 mt-16">
+          <div class="field">
+            <label for="desconto">Desconto (%)</label>
+            <input type="number" id="desconto" value="0" min="0" max="100" />
+          </div>
+          <div class="field">
+            <label for="frete">Frete / Instalação (R$)</label>
+            <input type="number" id="frete" value="250" min="0" step="50" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTÕES -->
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-calcular" onclick="calcular()">
+          <span class="btn-icon">⊞</span> Gerar Orçamento
+        </button>
+        <button class="btn-secondary" onclick="limpar()">
+          ↺ Limpar Projeto
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ========== RIGHT: PAINEL DE ORÇAMENTO ========== -->
+    <aside class="painel">
+      <div class="painel-header">
+        <h3>Resumo do Projeto</h3>
+        <span class="painel-badge" id="tipo-badge">—</span>
+      </div>
+
+      <!-- Cortes calculados -->
+      <div class="painel-section">
+        <p class="section-label">Peças Calculadas</p>
+        <div class="pecas-grid" id="pecas-grid">
+          <div class="peca-item"><span>Laterais</span><strong id="r-laterais">—</strong></div>
+          <div class="peca-item"><span>Base</span><strong id="r-base">—</strong></div>
+          <div class="peca-item"><span>Tampo</span><strong id="r-tampo">—</strong></div>
+          <div class="peca-item"><span>Fundo</span><strong id="r-fundo">—</strong></div>
+          <div class="peca-item"><span>Prateleiras</span><strong id="r-prat">—</strong></div>
+          <div class="peca-item"><span>Divisórias</span><strong id="r-div">—</strong></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Materiais -->
+      <div class="painel-section">
+        <p class="section-label">Material</p>
+        <div class="custo-row"><span>Área total MDF</span><strong id="r-area">—</strong></div>
+        <div class="custo-row"><span>Chapas necessárias</span><strong id="r-chapas">—</strong></div>
+        <div class="custo-row"><span>Custo MDF</span><strong id="r-custo-mdf">—</strong></div>
+        <div class="custo-row"><span>Custo ferragens</span><strong id="r-custo-ferragens">—</strong></div>
+        <div class="custo-row"><span>Acabamento</span><strong id="r-acabamento">—</strong></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Custos -->
+      <div class="painel-section">
+        <p class="section-label">Composição do Preço</p>
+        <div class="custo-row"><span>Custo Total Produção</span><strong id="r-custo-total">—</strong></div>
+        <div class="custo-row"><span>Mão de Obra</span><strong id="r-mao-obra">—</strong></div>
+        <div class="custo-row"><span>Frete / Instalação</span><strong id="r-frete">—</strong></div>
+        <div class="custo-row"><span>Margem de Lucro</span><strong id="r-lucro">—</strong></div>
+        <div class="custo-row destaque"><span>Subtotal</span><strong id="r-subtotal">—</strong></div>
+        <div class="custo-row desconto-row"><span>Desconto aplicado</span><strong id="r-desconto">—</strong></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- TOTAL FINAL -->
+      <div class="total-final">
+        <span>VALOR FINAL AO CLIENTE</span>
+        <strong id="r-final">R$ —</strong>
+      </div>
+
+      <div class="painel-footer" id="painel-footer" style="display:none">
+        <p class="footer-note">✓ Orçamento gerado com sucesso</p>
+        <p class="footer-date" id="footer-date"></p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ===== LISTA DE CORTES DETALHADA ===== -->
+  <section class="cortes-section" id="cortes-section" style="display:none">
+    <div class="cortes-inner">
+      <h2>Lista de Corte Detalhada</h2>
+      <div class="cortes-table-wrap">
+        <table class="cortes-table" id="cortes-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Peça</th>
+              <th>Largura (mm)</th>
+              <th>Altura (mm)</th>
+              <th>Qtd</th>
+              <th>Área (m²)</th>
+            </tr>
+          </thead>
+          <tbody id="cortes-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
